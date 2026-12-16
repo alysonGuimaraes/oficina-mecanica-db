@@ -19,7 +19,10 @@ Cada script corresponde a uma versão das migrations FluentMigrator que existiam
 
 ## Workflow `Database`
 
-Disparo manual, em **Actions → Database → Run workflow**. Deve rodar depois do `apply` do `oficina-mecanica-infra` e antes do deploy da API.
+Disparo manual, em **Actions → Database → Run workflow**, com a ação `apply` ou `destroy`.
+
+- **`apply`:** deve rodar depois do `apply` do `oficina-mecanica-infra` e antes do deploy da API.
+- **`destroy`:** deve rodar **antes** do `destroy` do `oficina-mecanica-infra`. O banco e os usuários existem dentro da instância do Cloud SQL, que a infra remove. O job confirma que o state ficou vazio.
 
 1. **Database and users:** `terraform apply` em `terraform/`. Cria o banco `autogarage`, os usuários `autogarage_app` e `autogarage_readonly`, as senhas no Secret Manager (`autogarage-db-app-password` e `autogarage-db-readonly-password`) e o bucket de importação.
 2. **Import schema:** monta um único arquivo com `BEGIN`, as migrations em ordem, os grants e, se `bootstrap_admin` estiver marcado, o administrador inicial. Envia o arquivo ao bucket, roda `gcloud sql import sql` e remove o arquivo do bucket.
