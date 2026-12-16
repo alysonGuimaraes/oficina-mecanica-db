@@ -1,11 +1,14 @@
--- Dados de teste do ambiente efêmero. O runner só executa com --test-data e quando o mecânico de teste não existe.
--- Parâmetro: @password_hash (mesma senha para os funcionários de teste).
--- IDs fixos para que os testes sejam previsíveis.
 
+
+
+
+-- Dados de teste do ambiente local (docker compose). NÃO são aplicados no cluster.
+-- Placeholder: __TEST_DATA_PASSWORD_HASH__ = SHA-512 de (senha de teste + pepper), em hexadecimal minúsculo.
+-- IDs fixos para que os testes sejam previsíveis.
 INSERT INTO employees ("Id", "CreatedAt", "UpdatedAt", "Status", "Name", "Email", "PasswordHash", "Role") VALUES
-    ('a0000000-0000-0000-0000-000000000001', now(), NULL, 1, 'Mecânico Teste', 'mecanico@autogarage.local', @password_hash, 1),
-    ('a0000000-0000-0000-0000-000000000002', now(), NULL, 1, 'Atendente Teste', 'atendente@autogarage.local', @password_hash, 2),
-    ('a0000000-0000-0000-0000-000000000003', now(), now(), 0, 'Atendente Inativo', 'atendente.inativo@autogarage.local', @password_hash, 2);
+    ('a0000000-0000-0000-0000-000000000001', now(), NULL, 1, 'Mecânico Teste', 'mecanico@autogarage.local', '__TEST_DATA_PASSWORD_HASH__', 1),
+    ('a0000000-0000-0000-0000-000000000002', now(), NULL, 1, 'Atendente Teste', 'atendente@autogarage.local', '__TEST_DATA_PASSWORD_HASH__', 2),
+    ('a0000000-0000-0000-0000-000000000003', now(), now(), 0, 'Atendente Inativo', 'atendente.inativo@autogarage.local', '__TEST_DATA_PASSWORD_HASH__', 2);
 
 INSERT INTO services ("Id", "CreatedAt", "UpdatedAt", "Status", "Name", "Description", "Price") VALUES
     ('b0000000-0000-0000-0000-000000000001', now(), NULL, 1, 'Troca de óleo', 'Troca de óleo e filtro', 150.00),

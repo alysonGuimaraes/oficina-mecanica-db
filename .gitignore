@@ -2,3 +2,12 @@ bin/
 obj/
 *.user
 .vs/
+
+# Terraform
+.terraform*
+terraform.tfstate*
+*.tfvars
+*.tfplan
+tfplan
+crash.log
+!.terraform.lock.hcl
