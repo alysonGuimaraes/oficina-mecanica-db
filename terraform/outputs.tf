@@ -1,0 +1,29 @@
+output "database_name" {
+  description = "Name of the application database"
+  value       = var.database_name
+}
+
+output "database_instance_name" {
+  description = "Name of the Cloud SQL instance"
+  value       = data.google_sql_database_instance.main.name
+}
+
+output "database_private_ip" {
+  description = "Private IP of the Cloud SQL instance, read from the infra state"
+  value       = data.terraform_remote_state.infra.outputs.database_private_ip
+}
+
+output "import_bucket" {
+  description = "Bucket used to stage the import file"
+  value       = google_storage_bucket.import.name
+}
+
+output "app_user" {
+  description = "Application database user (password in Secret Manager: autogarage-db-app-password)"
+  value       = google_sql_user.app.name
+}
+
+output "readonly_user" {
+  description = "Read-only database user (password in Secret Manager: autogarage-db-readonly-password)"
+  value       = google_sql_user.readonly.name
+}
