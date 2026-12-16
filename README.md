@@ -50,12 +50,6 @@ As senhas dos usuários do banco não são secrets do GitHub: o Terraform as ger
 - Enums são gravados como inteiros. A correspondência está nos comentários das colunas.
 - Nomes de constraints seguem `PK_`, `FK_`, `IX_` e `CK_`, como nas migrations originais.
 
-## Pendências
-
-- Permissões da conta de serviço do pipeline para Cloud SQL, Secret Manager e Storage, a serem confirmadas na primeira execução.
-- Grants da tabela `outbox` para o usuário da função, na fase 4.
-- Dados de teste locais: o `docker compose` vai aplicar `local/test-data.sql` depois que o placeholder de senha for preenchido.
-
 Documentação do modelo de dados: [docs/arquitetura/modelo-de-dados.md](https://github.com/alysonGuimaraes/oficina-mecanica-api/blob/main/docs/arquitetura/modelo-de-dados.md), no repositório da API.
 
 ## Licença
