@@ -119,7 +119,7 @@ jobs:
           BOOTSTRAP_ADMIN_PASSWORD: ${{ secrets.BOOTSTRAP_ADMIN_PASSWORD }}
           PASSWORD_ADDITIONAL_KEY: ${{ secrets.PASSWORD_ADDITIONAL_KEY }}
         run: |
-          scripts/build-import.sh "$RUNNER_TEMP/schema.sql"
+          bash scripts/build-import.sh "$RUNNER_TEMP/schema.sql"
           echo "IMPORT_OBJECT=schema-${GITHUB_RUN_ID}.sql" >> "$GITHUB_ENV"
 
       - name: Stage and import
