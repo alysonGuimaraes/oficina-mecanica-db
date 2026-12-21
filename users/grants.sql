@@ -12,5 +12,5 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO autogarag
 -- material_transactions é um livro-razão: a aplicação lê e insere, nunca altera ou apaga.
 REVOKE UPDATE, DELETE ON "material_transactions" FROM autogarage_app;
 
--- Função de autenticação: somente leitura.
-GRANT SELECT ON ALL TABLES IN SCHEMA public TO autogarage_readonly;
+-- Função de autenticação: somente leitura, e somente na tabela que ela consulta (customers).
+GRANT SELECT ON "customers" TO autogarage_readonly;
