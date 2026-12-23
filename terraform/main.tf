@@ -37,6 +37,11 @@ resource "random_password" "readonly" {
   special = false
 }
 
+resource "random_password" "employee_auth" {
+  length  = 32
+  special = false
+}
+
 resource "google_sql_user" "app" {
   name     = "autogarage_app"
   instance = data.google_sql_database_instance.main.name
@@ -47,6 +52,12 @@ resource "google_sql_user" "readonly" {
   name     = "autogarage_readonly"
   instance = data.google_sql_database_instance.main.name
   password = random_password.readonly.result
+}
+
+resource "google_sql_user" "employee_auth" {
+  name     = "autogarage_employee_auth"
+  instance = data.google_sql_database_instance.main.name
+  password = random_password.employee_auth.result
 }
 
 # ==========================================
@@ -76,6 +87,19 @@ resource "google_secret_manager_secret" "readonly_password" {
 resource "google_secret_manager_secret_version" "readonly_password" {
   secret      = google_secret_manager_secret.readonly_password.id
   secret_data = random_password.readonly.result
+}
+
+resource "google_secret_manager_secret" "employee_auth_password" {
+  secret_id = "autogarage-db-employee-auth-password"
+
+  replication {
+    auto {}
+  }
+}
+
+resource "google_secret_manager_secret_version" "employee_auth_password" {
+  secret      = google_secret_manager_secret.employee_auth_password.id
+  secret_data = random_password.employee_auth.result
 }
 
 # ==========================================

@@ -27,3 +27,8 @@ output "readonly_user" {
   description = "Read-only database user (password in Secret Manager: autogarage-db-readonly-password)"
   value       = google_sql_user.readonly.name
 }
+
+output "employee_auth_user" {
+  description = "Employee authentication user, reads only the employees table (password in Secret Manager: autogarage-db-employee-auth-password)"
+  value       = google_sql_user.employee_auth.name
+}
