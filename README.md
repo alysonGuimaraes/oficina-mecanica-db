@@ -50,7 +50,6 @@ A imagem local contém dados de teste com senhas conhecidas. **Não publique ess
 | `GCP_WORKLOAD_IDENTITY_PROVIDER` | Secret | Autenticação WIF |
 | `GCP_SERVICE_ACCOUNT` | Secret | Conta de serviço do pipeline |
 | `GCP_REGION` | Variable | Região (`southamerica-east1`) |
-| `PASSWORD_ADDITIONAL_KEY` | Secret | Pepper das senhas. Deve ser igual ao configurado na API |
 | `BOOTSTRAP_ADMIN_EMAIL` | Secret | E-mail do administrador inicial |
 | `BOOTSTRAP_ADMIN_PASSWORD` | Secret | Senha do administrador inicial (mínimo 6 caracteres) |
 

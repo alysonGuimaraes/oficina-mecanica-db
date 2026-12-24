@@ -117,8 +117,12 @@ jobs:
           BOOTSTRAP_ADMIN: ${{ inputs.bootstrap_admin }}
           BOOTSTRAP_ADMIN_EMAIL: ${{ secrets.BOOTSTRAP_ADMIN_EMAIL }}
           BOOTSTRAP_ADMIN_PASSWORD: ${{ secrets.BOOTSTRAP_ADMIN_PASSWORD }}
-          PASSWORD_ADDITIONAL_KEY: ${{ secrets.PASSWORD_ADDITIONAL_KEY }}
         run: |
+          # The pepper comes from Secret Manager (created by oficina-mecanica-infra), the same value the API reads.
+          if [ "$BOOTSTRAP_ADMIN" = "true" ]; then
+            PASSWORD_ADDITIONAL_KEY=$(gcloud secrets versions access latest --secret=autogarage-password-pepper --project="$CLOUDSDK_CORE_PROJECT")
+            export PASSWORD_ADDITIONAL_KEY
+          fi
           bash scripts/build-import.sh "$RUNNER_TEMP/schema.sql"
           echo "IMPORT_OBJECT=schema-${GITHUB_RUN_ID}.sql" >> "$GITHUB_ENV"
 
