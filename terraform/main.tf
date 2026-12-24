@@ -128,3 +128,20 @@ resource "google_storage_bucket_iam_member" "import_instance_reader" {
   role   = "roles/storage.objectViewer"
   member = "serviceAccount:${data.google_sql_database_instance.main.service_account_email_address}"
 }
+
+# ==========================================
+# AUTHENTICATION FUNCTIONS: DATABASE PASSWORD ACCESS
+# ==========================================
+# Each function reads only its own database user's password. The service accounts are created by
+# oficina-mecanica-infra, which runs before this stack.
+resource "google_secret_manager_secret_iam_member" "customer_function_db_password" {
+  secret_id = google_secret_manager_secret.customer_auth_password.id
+  role      = "roles/secretmanager.secretAccessor"
+  member    = "serviceAccount:auth-customer@${var.project_id}.iam.gserviceaccount.com"
+}
+
+resource "google_secret_manager_secret_iam_member" "employee_function_db_password" {
+  secret_id = google_secret_manager_secret.employee_auth_password.id
+  role      = "roles/secretmanager.secretAccessor"
+  member    = "serviceAccount:auth-employee@${var.project_id}.iam.gserviceaccount.com"
+}
