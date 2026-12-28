@@ -32,3 +32,8 @@ output "employee_auth_user" {
   description = "Employee authentication user, reads only the employees table (password in Secret Manager: autogarage-db-employee-auth-password)"
   value       = google_sql_user.employee_auth.name
 }
+
+output "notifier_user" {
+  description = "Notification user, reads and marks the outbox table (password in Secret Manager: autogarage-db-notifier-password)"
+  value       = google_sql_user.notifier.name
+}
