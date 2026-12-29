@@ -145,3 +145,27 @@ resource "google_secret_manager_secret_iam_member" "employee_function_db_passwor
   role      = "roles/secretmanager.secretAccessor"
   member    = "serviceAccount:auth-employee@${var.project_id}.iam.gserviceaccount.com"
 }
+
+resource "random_password" "notifier" {
+  length  = 32
+  special = false
+}
+
+resource "google_sql_user" "notifier" {
+  name     = "autogarage_notifier"
+  instance = data.google_sql_database_instance.main.name
+  password = random_password.notifier.result
+}
+
+resource "google_secret_manager_secret" "notifier_password" {
+  secret_id = "autogarage-db-notifier-password"
+
+  replication {
+    auto {}
+  }
+}
+
+resource "google_secret_manager_secret_version" "notifier_password" {
+  secret      = google_secret_manager_secret.notifier_password.id
+  secret_data = random_password.notifier.result
+}
